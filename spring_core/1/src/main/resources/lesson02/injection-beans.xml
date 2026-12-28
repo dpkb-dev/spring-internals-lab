@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BEFORE (2016 style): strategy switch, constructor-arg, property, two beans of one type - all in XML. -->
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- ===== Strategy: switch HTML to PDF by changing ONE ref below. No Java change. ===== -->
+    <bean id="htmlProducer" class="com.interview.springcore.lesson02.before.HtmlProducer"/>
+    <bean id="pdfProducer"  class="com.interview.springcore.lesson02.before.PdfProducer"/>
+
+    <bean id="messageWriter" class="com.interview.springcore.lesson02.before.MessageWriter">
+        <property name="producer" ref="pdfProducer"/>
+    </bean>
+
+    <!-- ===== Two beans of the same type: XML picks by id (ref), so no @Primary/@Qualifier needed ===== -->
+    <bean id="razorpay" class="com.interview.springcore.lesson02.before.RazorpayGateway"/>
+    <bean id="stripe"   class="com.interview.springcore.lesson02.before.StripeGateway"/>
+
+    <bean id="checkoutService" class="com.interview.springcore.lesson02.before.CheckoutService">
+        <!-- mandatory: constructor-arg (missing one -> BeanCreationException at startup) -->
+        <constructor-arg index="0" ref="razorpay"/>
+        <constructor-arg index="1" ref="stripe"/>
+        <!-- optional: <property name="audit" ref="..."/> is simply not written -> audit stays null -->
+    </bean>
+</beans>

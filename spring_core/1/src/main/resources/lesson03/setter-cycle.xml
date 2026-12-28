@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BEFORE (2016 style): A <-> B cycle through <property>. Book: "setter injection handles circular dependency". -->
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="userService" class="com.interview.springcore.lesson03.before.UserService">
+        <property name="account" ref="accountService"/>
+    </bean>
+
+    <bean id="accountService" class="com.interview.springcore.lesson03.before.AccountService">
+        <property name="user" ref="userService"/>
+    </bean>
+</beans>

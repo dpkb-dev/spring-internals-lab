@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BEFORE (2016 style): A <-> B cycle through <constructor-arg>. Book: "cannot be handled, leads to deadlock". -->
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="orderService" class="com.interview.springcore.lesson03.before.OrderService">
+        <constructor-arg ref="invoiceService"/>
+    </bean>
+
+    <bean id="invoiceService" class="com.interview.springcore.lesson03.before.InvoiceService">
+        <constructor-arg ref="orderService"/>
+    </bean>
+</beans>

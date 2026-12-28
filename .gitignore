@@ -1,0 +1,16 @@
+# Build output and IDE files
+target/
+.idea/
+*.iml
+
+# Personal study notes: kept out of this repo
+revision/
+*.md
+*.html
+
+# But the front page of the repo is allowed
+!/README.md
+
+# Secrets
+.env
+*.env

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BEFORE (2016 style): every class and every dependency is written by hand in XML. -->
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+                           https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- id = name to ask for, class = which class to create (by reflection) -->
+    <bean id="paymentClient" class="com.interview.springcore.lesson01.before.PaymentClient"/>
+
+    <!-- setter injection: Spring calls orderService.setClient(paymentClient) -->
+    <bean id="orderService" class="com.interview.springcore.lesson01.before.OrderService">
+        <property name="client" ref="paymentClient"/>
+    </bean>
+</beans>

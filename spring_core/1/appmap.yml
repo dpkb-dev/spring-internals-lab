@@ -1,0 +1,11 @@
+language: java
+name: '1'
+appmap_dir: tmp/appmap
+packages:
+  - path: com.interview.springcore.lesson01
+  - path: com.interview.springcore.lesson02
+  - path: com.interview.springcore.lesson03
+  - path: com.interview.springcore.lesson04
+  - path: com.interview.springcore.lesson05
+  - path: com.interview.springcore.lesson06
+  - path: com.interview.springcore.testing
